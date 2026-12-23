@@ -44,6 +44,9 @@ function validate(text: string): void {
   if (text.includes("\n")) {
     throw new Error("entry must be a single line");
   }
+  if (text !== text.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
 }
 
 validate(ENTRY);
